@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anvesh Kore — Data Science &amp; ML/IoT Engineer</title>
+<meta name="description" content="Anvesh Kore — Data Science undergraduate building ML, IoT, and multi-agent AI systems. Portfolio, projects, and resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0F0D;
+    --panel: #10160F;
+    --panel-2: #141C15;
+    --line: #22302A;
+    --text: #EAF0EC;
+    --text-muted: #8FA398;
+    --text-dim: #5C6B62;
+    --signal: #7CE0A8;
+    --signal-dim: #4A8A68;
+    --amber: #E8A33D;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --max: 1120px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(124,224,168,0.07), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 20%, rgba(232,163,61,0.05), transparent 60%);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background: var(--signal); color:#06110C; }
+
+  :focus-visible{
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .wrap{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .mono{ font-family: var(--font-mono); }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--signal);
+    box-shadow: 0 0 8px var(--signal);
+    flex-shrink:0;
+  }
+
+  h1,h2,h3,h4{
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position: fixed;
+    top:0; left:0; right:0;
+    z-index: 100;
+    background: rgba(10,15,13,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-logo{
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+    display:flex; align-items:center; gap:8px;
+  }
+  .nav-logo span{ color: var(--signal); }
+  .nav-links{
+    display:flex;
+    gap: 32px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a{
+    color: var(--text-muted);
+    position:relative;
+    padding: 4px 0;
+    transition: color .2s ease;
+  }
+  .nav-links a:hover, .nav-links a.active{ color: var(--text); }
+  .nav-links a.active::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:-6px;
+    height:2px;
+    background: var(--signal);
+  }
+  .nav-cta{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--signal-dim);
+    color: var(--signal);
+    padding: 8px 16px;
+    border-radius: 3px;
+    transition: all .2s ease;
+    white-space: nowrap;
+  }
+  .nav-cta:hover{ background: var(--signal); color:#06110C; border-color: var(--signal); }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding: 6px;
+  }
+  .nav-toggle span{ width:22px; height:2px; background: var(--text); display:block; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 170px 0 100px;
+    position: relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 5vw, 4.1rem);
+    line-height: 1.06;
+    margin-bottom: 26px;
+  }
+  .hero h1 em{
+    font-style: normal;
+    color: var(--signal);
+  }
+  .hero-sub{
+    color: var(--text-muted);
+    font-size: 1.08rem;
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-actions{
+    display:flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .btn{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 13px 22px;
+    border-radius: 3px;
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    transition: all .2s ease;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary{
+    background: var(--signal);
+    color: #06110C;
+    font-weight: 500;
+  }
+  .btn-primary:hover{ background:#95ecbc; transform: translateY(-1px); }
+  .btn-ghost{
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover{ border-color: var(--signal-dim); color: var(--signal); }
+
+  .hero-meta{
+    display:flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .hero-meta a{ color: var(--text-muted); border-bottom: 1px solid transparent; }
+  .hero-meta a:hover{ color: var(--signal); border-color: var(--signal-dim); }
+
+  /* signal panel */
+  .signal-panel{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 24px 22px;
+  }
+  .signal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .signal-head .live{ color: var(--signal); }
+  .waveform{ width:100%; height: 90px; display:block; }
+  .waveform path{
+    fill:none;
+    stroke: var(--signal);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.6s ease forwards .3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .signal-caption{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 10px;
+    display:flex;
+    justify-content:space-between;
+  }
+  .agent-strip{
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    gap: 9px;
+  }
+  .agent-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+  .agent-row .name{ color: var(--text-muted); }
+  .agent-row .status{ color: var(--signal); display:flex; align-items:center; gap:6px; }
+  .agent-row .status::before{
+    content:"";
+    width:5px; height:5px;
+    border-radius:50%;
+    background: var(--signal);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 96px 0; border-top: 1px solid var(--line); }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 52px;
+    flex-wrap: wrap;
+  }
+  .section-head h2{ font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .section-num{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform: none; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+  .about-body p{ color: var(--text-muted); margin-bottom: 18px; font-size: 1.02rem; }
+  .about-body strong{ color: var(--text); font-weight: 500; }
+  .stat-list{ display:flex; flex-direction:column; gap: 0; }
+  .stat-item{
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .stat-item:first-child{ padding-top:0; }
+  .stat-num{ font-family: var(--font-display); font-size: 2.1rem; color: var(--signal); }
+  .stat-label{ font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); text-align:right; max-width: 220px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow:hidden;
+  }
+  .skill-card{
+    background: var(--panel);
+    padding: 26px 22px;
+  }
+  .skill-card h3{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .tag-list{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .tag{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    padding: 5px 10px;
+    border-radius: 3px;
+    transition: all .2s ease;
+  }
+  .skill-card:hover .tag{ border-color: var(--signal-dim); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-item{
+    display:grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp-item:first-child{ padding-top:0; }
+  .exp-item:last-child{ border-bottom:none; padding-bottom:0; }
+  .exp-time{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .exp-role h3{ font-size: 1.25rem; margin-bottom: 4px; }
+  .exp-org{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--signal);
+    margin-bottom: 16px;
+    display:block;
+  }
+  .exp-role ul{ display:flex; flex-direction:column; gap: 10px; }
+  .exp-role li{
+    color: var(--text-muted);
+    padding-left: 18px;
+    position:relative;
+    font-size: 0.98rem;
+  }
+  .exp-role li::before{
+    content:"›";
+    position:absolute; left:0; top:0;
+    color: var(--signal-dim);
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    margin-bottom: 24px;
+    overflow:hidden;
+  }
+  .project:last-child{ margin-bottom:0; }
+  .project-head{
+    padding: 28px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap: 20px;
+    flex-wrap:wrap;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-title-row{ display:flex; align-items:center; gap: 14px; flex-wrap:wrap; }
+  .project-title-row h3{ font-size: 1.5rem; }
+  .status-pill{
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--signal-dim);
+    color: var(--signal);
+    text-transform: uppercase;
+  }
+  .status-pill.amber{ border-color: #a97a2c; color: var(--amber); }
+  .project-tagline{ color: var(--text-muted); font-size: 0.95rem; margin-top: 8px; max-width: 560px; }
+  .project-links{ display:flex; gap: 12px; flex-shrink:0; }
+  .icon-link{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 3px;
+    color: var(--text-muted);
+    transition: all .2s ease;
+  }
+  .icon-link:hover{ border-color: var(--signal-dim); color: var(--signal); }
+
+  .project-body{ padding: 30px; display:grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .project-col h4{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+  }
+  .project-col ul{ display:flex; flex-direction:column; gap: 11px; }
+  .project-col li{
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding-left: 16px;
+    position: relative;
+  }
+  .project-col li::before{
+    content:"›";
+    position:absolute; left:0; top:0;
+    color: var(--signal-dim);
+  }
+  .metric-row{ display:flex; gap: 18px; flex-wrap:wrap; margin-top: 18px; }
+  .metric{
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 14px 16px;
+    flex: 1;
+    min-width: 130px;
+  }
+  .metric .num{ font-family: var(--font-display); font-size: 1.5rem; color: var(--signal); display:block; }
+  .metric .lbl{ font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); text-transform: uppercase; }
+  .project-stack{ padding: 0 30px 28px; display:flex; flex-wrap:wrap; gap: 8px; }
+
+  .agent-flow{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap: 6px;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+  .agent-flow .node{
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: var(--text-muted);
+  }
+  .agent-flow .arrow{ color: var(--text-dim); }
+
+  /* ---------- EDUCATION / CERTS ---------- */
+  .edu-cert-grid{ display:grid; grid-template-columns: 1.2fr 1fr; gap: 60px; }
+  .edu-card{
+    border-left: 2px solid var(--signal-dim);
+    padding-left: 24px;
+  }
+  .edu-card h3{ font-size: 1.3rem; margin-bottom: 6px; }
+  .edu-card .org{ color: var(--text-muted); font-size: 0.95rem; margin-bottom: 10px; }
+  .edu-card .meta{ font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); }
+  .cert-list{ display:flex; flex-direction:column; gap: 0; }
+  .cert-item{
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    gap: 16px;
+    align-items:baseline;
+  }
+  .cert-item:first-child{ padding-top:0; }
+  .cert-item:last-child{ border-bottom:none; }
+  .cert-name{ color: var(--text); font-size: 0.95rem; }
+  .cert-org{ font-family: var(--font-mono); font-size: 11.5px; color: var(--text-dim); text-align:right; white-space:nowrap; }
+
+  /* ---------- CONTACT ---------- */
+  .contact{ text-align:center; }
+  .contact h2{ font-size: clamp(2rem, 4.5vw, 3rem); max-width: 700px; margin: 0 auto 20px; }
+  .contact-sub{ color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; }
+  .contact-actions{ display:flex; justify-content:center; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+  .contact-channels{
+    display:flex; justify-content:center; gap: 40px; flex-wrap:wrap;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  .contact-channels a{ color: var(--text-muted); }
+  .contact-channels a:hover{ color: var(--signal); }
+  .contact-channels .k{ color: var(--text-dim); margin-right: 8px; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 28px 0;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-dim);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 860px){
+    .nav-links, .nav-cta{ display:none; }
+    .nav-toggle{ display:flex; }
+    .nav-links.open{
+      display:flex;
+      position:absolute;
+      top: 60px; left:0; right:0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      flex-direction:column;
+      padding: 20px 32px;
+      gap: 18px;
+    }
+    .nav-cta.open{ display:inline-flex; position:absolute; top: 250px; left:32px; }
+    .hero{ padding-top: 130px; }
+    .hero-grid{ grid-template-columns: 1fr; }
+    .about-grid{ grid-template-columns: 1fr; gap: 36px; }
+    .skills-grid{ grid-template-columns: repeat(2, 1fr); }
+    .exp-item{ grid-template-columns: 1fr; gap: 10px; }
+    .project-body{ grid-template-columns: 1fr; gap: 24px; }
+    .edu-cert-grid{ grid-template-columns: 1fr; gap: 40px; }
+    section{ padding: 64px 0; }
+    .wrap{ padding: 0 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .waveform path{ animation:none; stroke-dashoffset:0; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">AK<span>_</span>KORE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="Anvesh_Kore_Resume.pdf" download class="nav-cta" id="navCta">↓ Resume</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Data Science Undergraduate · Open to Associate SWE / AI-ML roles</div>
+        <h1>I build systems that<br><em>sense, decide, and act.</em></h1>
+        <p class="hero-sub">Anvesh Kore — machine learning and IoT engineer. I've shipped a soil-sensor irrigation model, a five-agent B2B negotiation platform, and an NLP resume analyzer used across 50+ resumes.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="Anvesh_Kore_Resume.pdf" download class="btn btn-ghost">Download Resume</a>
+        </div>
+        <div class="hero-meta">
+          <span>+91 93473 29460</span>
+          <a href="mailto:23r11a6715@gcet.edu.in">23r11a6715@gcet.edu.in</a>
+          <a href="https://linkedin.com/in/kore-anvesh-650926336" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/anvesh-1426" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="signal-panel">
+        <div class="signal-head">
+          <span>SOIL_MOISTURE.SENSOR_04</span>
+          <span class="live">● LIVE</span>
+        </div>
+        <svg class="waveform" viewBox="0 0 400 90" preserveAspectRatio="none">
+          <path d="M0,55 C15,55 20,20 35,20 C50,20 55,68 70,68 C85,68 90,30 105,30 C120,30 122,50 138,50 C155,50 158,15 175,15 C192,15 195,60 212,60 C228,60 232,35 248,35 C264,35 268,58 285,58 C300,58 304,25 320,25 C336,25 340,45 356,45 C370,45 375,38 400,38"/>
+        </svg>
+        <div class="signal-caption">
+          <span>t-24h</span><span>optimal irrigation window detected</span><span>now</span>
+        </div>
+        <div class="agent-strip">
+          <div class="agent-row"><span class="name">Verification Agent</span><span class="status">approved</span></div>
+          <div class="agent-row"><span class="name">Negotiation Agent</span><span class="status">round 3 / 5</span></div>
+          <div class="agent-row"><span class="name">Contract Agent</span><span class="status">drafting</span></div>
+          <div class="agent-row"><span class="name">Monitor · Enforcement</span><span class="status">tracking</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid reveal">
+      <div>
+        <div class="eyebrow">01 — About</div>
+        <h2 style="margin-bottom:24px;">From notebook to pipeline.</h2>
+      </div>
+      <div class="about-body">
+        <p>I'm Anvesh Kore, a Data Science undergraduate at <strong>Geethanjali College of Engineering and Technology, Hyderabad</strong> (CGPA 8.30/10, Class of 2027). I build machine learning systems that turn raw sensor and text data into decisions — a soil-moisture model that projects up to <strong>25% lower irrigation water use</strong>, and a five-agent platform that negotiates and enforces B2B contracts without a human in the loop.</p>
+        <p>What I care about most is the point where a model stops being a notebook exercise and starts running inside a real pipeline — sensor to inference to action. That's the thread through my internships at <strong>NIT Warangal</strong> and <strong>HBIC Solutions</strong>, and through the projects below.</p>
+        <p>I'm currently looking for <strong>Associate Software Engineer, Data Science, or AI/ML</strong> roles where I can keep building systems like these.</p>
+      </div>
+    </div>
+    <div class="wrap reveal" style="margin-top:56px;">
+      <div class="stat-list">
+        <div class="stat-item"><span class="stat-num">20–25%</span><span class="stat-label">Projected water-use reduction from AgriSense's ML irrigation model</span></div>
+        <div class="stat-item"><span class="stat-num">5</span><span class="stat-label">Autonomous agents orchestrated end-to-end in TrustChain</span></div>
+        <div class="stat-item"><span class="stat-num">20–30%</span><span class="stat-label">Resume match-score improvement across 50+ test resumes</span></div>
+        <div class="stat-item"><span class="stat-num">20+</span><span class="stat-label">Real-world datasets worked across as a Data Science Intern</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Technical Skills</h2>
+        <span class="section-num mono">02 — Toolkit</span>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="skill-card">
+          <h3>Languages</h3>
+          <div class="tag-list">
+            <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Machine Learning &amp; AI</h3>
+          <div class="tag-list">
+            <span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">KNN</span><span class="tag">Supervised/Unsupervised</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Prompt Engineering</span><span class="tag">AI Agent Design</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Data &amp; Visualization</h3>
+          <div class="tag-list">
+            <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Power BI</span><span class="tag">Excel (Pivot/VLOOKUP)</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Tools &amp; Platforms</h3>
+          <div class="tag-list">
+            <span class="tag">Git</span><span class="tag">Jupyter</span><span class="tag">VS Code</span><span class="tag">Firebase</span><span class="tag">ESP32</span><span class="tag">Claude API</span><span class="tag">Cloud Fundamentals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Experience</h2>
+        <span class="section-num mono">03 — Track record</span>
+      </div>
+      <div class="reveal">
+        <div class="exp-item">
+          <div class="exp-time">JUN 2026</div>
+          <div class="exp-role">
+            <h3>AI/ML &amp; IoT Summer Intern — Smart Energy Systems</h3>
+            <span class="exp-org">National Institute of Technology (NIT) Warangal · with Hitachi Energy</span>
+            <ul>
+              <li>Engineered AgriSense, an AI/ML-powered smart irrigation prototype that uses IoT sensor data to automate water-scheduling decisions.</li>
+              <li>Trained ML models on soil-moisture and environmental sensor data to predict optimal irrigation timing, projecting a 20–25% reduction in water usage versus fixed schedules.</li>
+              <li>Built the end-to-end pipeline linking IoT sensor input to model inference for real-time, automated irrigation decisions.</li>
+              <li>Selected for a nationally competitive 30-day internship on Smart Energy Systems (IoT + AI/ML) among applicants nationwide.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-time">MAY – JUL 2025</div>
+          <div class="exp-role">
+            <h3>Data Science Intern</h3>
+            <span class="exp-org">HBIC Solutions</span>
+            <ul>
+              <li>Completed structured training in Python, machine learning, NLP, and Power BI, applying each skill across 20+ real-world datasets.</li>
+              <li>Built regression and classification models for predictive insights and designed Power BI dashboards to communicate results to stakeholders.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>Projects</h2>
+        <span class="section-num mono">04 — Systems I've shipped</span>
+      </div>
+
+      <div class="reveal">
+        <!-- TrustChain -->
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <div class="project-title-row">
+                <h3>TrustChain</h3>
+                <span class="status-pill">agents: 5 online</span>
+              </div>
+              <p class="project-tagline">Autonomous multi-agent platform for end-to-end B2B deal-making — verification through contract enforcement, with no human in the loop.</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/anvesh-1426" target="_blank" rel="noopener" class="icon-link">Repo ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-col">
+              <h4>Architecture</h4>
+              <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom: 4px;">Five specialized agents orchestrated through a central controller powered by the Anthropic Claude API:</p>
+              <div class="agent-flow">
+                <span class="node">Verification</span><span class="arrow">→</span>
+                <span class="node">Negotiation</span><span class="arrow">→</span>
+                <span class="node">Contract</span><span class="arrow">→</span>
+                <span class="node">Monitor</span><span class="arrow">→</span>
+                <span class="node">Enforcement</span>
+              </div>
+            </div>
+            <div class="project-col">
+              <h4>What each agent does</h4>
+              <ul>
+                <li><strong style="color:var(--text);">Verification</strong> — runs KYB checks, GSTIN validation, and trust scoring to auto-approve or flag buyers before negotiation begins.</li>
+                <li><strong style="color:var(--text);">Negotiation</strong> — multi-round automated offer/counter-offer logic (up to 5 rounds) against configurable seller policies.</li>
+                <li><strong style="color:var(--text);">Contract</strong> — auto-generates complete B2B purchase agreements from the agreed terms.</li>
+                <li><strong style="color:var(--text);">Monitor &amp; Enforcement</strong> — track SLA/delivery health and calculate breach penalties in real time.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="padding: 0 30px 28px;">
+            <div class="metric-row">
+              <div class="metric"><span class="num">~40%</span><span class="lbl">Manual negotiation effort cut</span></div>
+              <div class="metric"><span class="num">5</span><span class="lbl">Negotiation rounds automated</span></div>
+              <div class="metric"><span class="num">5</span><span class="lbl">Coordinated agents</span></div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">Anthropic Claude API</span><span class="tag">Multi-Agent Orchestration</span>
+          </div>
+        </div>
+
+        <!-- AI Resume Analyzer -->
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <div class="project-title-row">
+                <h3>AI Resume Analyzer</h3>
+                <span class="status-pill amber">status: deployed</span>
+              </div>
+              <p class="project-tagline">Benchmarks resumes against job descriptions and generates targeted, section-by-section improvement suggestions.</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/anvesh-1426" target="_blank" rel="noopener" class="icon-link">Repo ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-col">
+              <h4>How it works</h4>
+              <ul>
+                <li>Benchmarks resumes against job descriptions across 10+ criteria: keyword match, skills alignment, formatting, ATS compatibility, and more.</li>
+                <li>Combines keyword matching with semantic-similarity matching to catch skills phrased differently than the job description.</li>
+              </ul>
+            </div>
+            <div class="project-col">
+              <h4>Impact</h4>
+              <ul>
+                <li>Auto-detects missing skills and keywords, then generates targeted, section-by-section improvement suggestions.</li>
+                <li>Validated across 50+ sample resumes with consistent, measurable score gains for test users.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="padding: 0 30px 28px;">
+            <div class="metric-row">
+              <div class="metric"><span class="num">20–30%</span><span class="lbl">Match score improvement</span></div>
+              <div class="metric"><span class="num">50+</span><span class="lbl">Resumes tested</span></div>
+              <div class="metric"><span class="num">10+</span><span class="lbl">Criteria benchmarked</span></div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Resume Parsing</span>
+          </div>
+        </div>
+
+        <!-- AgriSense -->
+        <div class="project">
+          <div class="project-head">
+            <div>
+              <div class="project-title-row">
+                <h3>AgriSense</h3>
+                <span class="status-pill amber">status: prototype</span>
+              </div>
+              <p class="project-tagline">AI/ML-powered smart irrigation system linking IoT soil sensors directly to automated watering decisions.</p>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/anvesh-1426" target="_blank" rel="noopener" class="icon-link">Repo ↗</a>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-col">
+              <h4>Pipeline</h4>
+              <div class="agent-flow" style="margin-bottom:14px;">
+                <span class="node">ESP32 + soil sensors</span><span class="arrow">→</span>
+                <span class="node">ML inference</span><span class="arrow">→</span>
+                <span class="node">Irrigation trigger</span>
+              </div>
+              <ul>
+                <li>Built the end-to-end pipeline linking real IoT sensor input to model inference for real-time irrigation decisions.</li>
+              </ul>
+            </div>
+            <div class="project-col">
+              <h4>Model</h4>
+              <ul>
+                <li>Trained on soil-moisture and environmental sensor data to predict optimal irrigation timing rather than watering on a fixed schedule.</li>
+                <li>Built as part of a nationally competitive 30-day Smart Energy Systems fellowship at NIT Warangal.</li>
+              </ul>
+            </div>
+          </div>
+          <div style="padding: 0 30px 28px;">
+            <div class="metric-row">
+              <div class="metric"><span class="num">20–25%</span><span class="lbl">Projected water use reduction</span></div>
+              <div class="metric"><span class="num">Real-time</span><span class="lbl">Sensor-to-decision latency</span></div>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span class="tag">Python</span><span class="tag">ESP32 / IoT</span><span class="tag">ML Regression</span><span class="tag">Firebase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTS -->
+  <section id="education">
+    <div class="wrap edu-cert-grid reveal">
+      <div>
+        <div class="eyebrow">05 — Education</div>
+        <div class="edu-card">
+          <h3>B.Tech, Data Science</h3>
+          <div class="org">Geethanjali College of Engineering and Technology, Hyderabad</div>
+          <div class="meta">2023 – 2027 · CGPA 8.30 / 10</div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">06 — Certifications</div>
+        <div class="cert-list">
+          <div class="cert-item"><span class="cert-name">AI/ML &amp; IoT Summer Internship Certificate</span><span class="cert-org">NIT Warangal</span></div>
+          <div class="cert-item"><span class="cert-name">Data Science Internship Certificate</span><span class="cert-org">HBIC Solutions</span></div>
+          <div class="cert-item"><span class="cert-name">Joy of Computing using Python</span><span class="cert-org">NPTEL</span></div>
+          <div class="cert-item"><span class="cert-name">Programming Essentials in C</span><span class="cert-org">Cisco Networking Academy</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="justify-content:center;">07 — Contact</div>
+      <h2>Let's build something that ships.</h2>
+      <p class="contact-sub">Open to Associate Software Engineer, Data Science, and AI/ML roles. Reach out directly or grab the full resume.</p>
+      <div class="contact-actions">
+        <a href="mailto:23r11a6715@gcet.edu.in" class="btn btn-primary">Email Me →</a>
+        <a href="Anvesh_Kore_Resume.pdf" download class="btn btn-ghost">Download Resume</a>
+      </div>
+      <div class="contact-channels">
+        <a href="tel:+919347329460"><span class="k">phone</span>+91 93473 29460</a>
+        <a href="mailto:23r11a6715@gcet.edu.in"><span class="k">email</span>23r11a6715@gcet.edu.in</a>
+        <a href="https://linkedin.com/in/kore-anvesh-650926336" target="_blank" rel="noopener"><span class="k">linkedin</span>kore-anvesh</a>
+        <a href="https://github.com/anvesh-1426" target="_blank" rel="noopener"><span class="k">github</span>anvesh-1426</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+      <span>© 2026 Anvesh Kore</span>
+      <span>Built for placement season · updated live</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  const navCta = document.getElementById('navCta');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navCta.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navCta.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Scroll-spy active nav link
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+      if (!link) return;
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => spy.observe(s));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>
